@@ -47,7 +47,7 @@ class _NameTransformerMiddleware(BlockMiddleware, abc.ABC):
     @property
     def name_fields(self) -> Tuple[str]:
         """The fields that contain names, considered by this middleware."""
-        return self._name_fields
+        pass
 
     @abc.abstractmethod
     def _transform_field_value(self, name):
@@ -108,18 +108,7 @@ class NameParts:
     @property
     def merge_first_name_first(self) -> str:
         """Merging the name parts into a single string, first-name-first (no comma) format."""
-        return " ".join(
-            [
-                part
-                for part in (
-                    " ".join(self.first) if self.first else None,
-                    " ".join(self.von) if self.von else None,
-                    " ".join(self.last) if self.last else None,
-                    " ".join(self.jr) if self.jr else None,
-                )
-                if part is not None
-            ]
-        )
+        pass
 
     @property
     def merge_last_name_first(self) -> str:
@@ -127,26 +116,7 @@ class NameParts:
 
         The structure of the output is: `von Last, Jr, First`
         """
-
-        def escape_last_slash(string: str) -> str:
-            """Escape the last slash in a string if it is not escaped."""
-            # Find the number of trailing slashes
-            stripped = string.rstrip("\\")
-            num_slashes = len(string) - len(stripped)
-            if num_slashes % 2 == 0:
-                # Even number: everything is escaped
-                return string
-            else:
-                # Odd number: need to escape one.
-                return string + "\\"
-
-        first = " ".join(self.first) if self.first else None
-        von = " ".join(self.von) if self.von else None
-        last = " ".join(self.last) if self.last else None
-        jr = " ".join(self.jr) if self.jr else None
-
-        von_last = " ".join(name for name in [von, last] if name)
-        return ", ".join(escape_last_slash(name) for name in [von_last, jr, first] if name)
+        pass
 
 
 class SplitNameParts(_NameTransformerMiddleware):

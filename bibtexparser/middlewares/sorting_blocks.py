@@ -29,13 +29,7 @@ class _BlockJunk:
     @property
     def main_block_type(self) -> type:
         """Returns the type of the main (i.e., non-comment) block."""
-        try:
-            return type(self.blocks[-1])
-        except IndexError:
-            raise RuntimeError(
-                "Block junk must contain at least one block. "
-                "This is a bug in bibtexparser, please report it."
-            )
+        pass
 
 
 class SortBlocksByTypeAndKeyMiddleware(LibraryMiddleware):
@@ -55,11 +49,7 @@ class SortBlocksByTypeAndKeyMiddleware(LibraryMiddleware):
 
     @staticmethod
     def _verify_all_types_are_block_types(sort_order):
-        for t in sort_order:
-            if not issubclass(t, Block):
-                raise ValueError(
-                    "Sort order must only contain Block subclasses, " f"but got {str(t)}"
-                )
+        pass
 
     @staticmethod
     def _block_junks(blocks: List[Block]) -> List[_BlockJunk]:
@@ -94,14 +84,7 @@ class SortBlocksByTypeAndKeyMiddleware(LibraryMiddleware):
 
             def _sort_key(block_junk):
                 """Sort key for block junks. Based on (block type, string-or-entry-key)."""
-                try:
-                    return (
-                        self._block_type_order.index(block_junk.main_block_type),
-                        block_junk.sort_key,
-                    )
-                except ValueError:
-                    # If the block type is not in the order list, put it at the end
-                    return len(self._block_type_order), block_junk.sort_key
+                pass
 
             block_junks.sort(key=_sort_key)
             return Library(
@@ -111,12 +94,7 @@ class SortBlocksByTypeAndKeyMiddleware(LibraryMiddleware):
 
             def _sort_key(block: Block):
                 """Sort key for blocks. Based on (block type, string-or-entry-key)."""
-                block_key = getattr(block, "key", "")
-                try:
-                    return self._block_type_order.index(block.__class__), block_key
-                except ValueError:
-                    # If the block type is not in the order list, put it at the end
-                    return len(self._block_type_order), block_key
+                pass
 
             blocks.sort(key=_sort_key)
             return Library(blocks=blocks)

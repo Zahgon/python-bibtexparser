@@ -141,11 +141,11 @@ class BibtexFormat:
     @property
     def indent(self) -> str:
         """Character(s) for indenting BibTeX field-value pairs. Default: single space."""
-        return self._indent
+        pass
 
     @indent.setter
     def indent(self, indent: str):
-        self._indent = indent
+        pass
 
     @property
     def value_column(self) -> Union[int, str]:
@@ -162,27 +162,22 @@ class BibtexFormat:
         The special value "auto" specifies that the bibtex field value should be aligned
         based on the longest key in the library.
         """
-        return self._align_field_values
+        pass
 
     @value_column.setter
     def value_column(self, align_values: Union[int, str]):
-        if isinstance(align_values, int):
-            if align_values < 0:
-                raise ValueError("align_field_values must be >= 0")
-        elif align_values != "auto":
-            raise ValueError("align_field_values must be an integer or 'auto'")
-        self._align_field_values = align_values
+        pass
 
     @property
     def block_separator(self) -> str:
         """Character(s) for separating BibTeX entries.
 
         Default: Two lines breaks, i.e., two blank lines."""
-        return self._block_separator
+        pass
 
     @block_separator.setter
     def block_separator(self, entry_separator: str):
-        self._block_separator = entry_separator
+        pass
 
     @property
     def trailing_comma(self) -> bool:
@@ -191,17 +186,17 @@ class BibtexFormat:
         BibTeX syntax allows an optional comma at the end
         of the last field in an entry.
         """
-        return self._trailing_comma
+        pass
 
     @trailing_comma.setter
     def trailing_comma(self, trailing_comma: bool):
-        self._trailing_comma = trailing_comma
+        pass
 
     @property
     def parsing_failed_comment(self) -> str:
         """Comment to use for blocks that could not be parsed."""
-        return self._parsing_failed_comment
+        pass
 
     @parsing_failed_comment.setter
     def parsing_failed_comment(self, parsing_failed_comment: str):
-        self._parsing_failed_comment = parsing_failed_comment
+        pass

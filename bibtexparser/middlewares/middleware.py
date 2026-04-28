@@ -41,12 +41,12 @@ class Middleware(abc.ABC):
         I.e., if true, the output of `transform` may be the same instance
         as the input. If false, new instances must be returned.
         """
-        return self._allow_inplace_modification
+        pass
 
     @property
     def allow_parallel_execution(self) -> bool:
         """True indicates that the middleware is threadsafe."""
-        return self._allow_parallel_execution
+        pass
 
     @abc.abstractmethod
     def transform(self, library: "Library") -> "Library":

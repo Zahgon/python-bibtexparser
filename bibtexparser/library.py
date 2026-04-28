@@ -63,15 +63,7 @@ class Library:
 
         :param blocks: Block or list of blocks to remove.
         :raises ValueError: If block is not in library."""
-        if isinstance(blocks, Block):
-            blocks = [blocks]
-
-        for block in blocks:
-            self._blocks.remove(block)
-            if isinstance(block, Entry):
-                del self._entries_by_key[block.key]
-            elif isinstance(block, String):
-                del self._strings_by_key[block.key]
+        pass
 
     def replace(self, old_block: Block, new_block: Block, fail_on_duplicate_key: bool = True):
         """Replace a block with another block, at the same position.
@@ -82,26 +74,7 @@ class Library:
                 a block with new_block.key (other than old_block) already exists.
         :raises ValueError: If old_block is not in library or if fail_on_duplicate_key is True
                 and a block with new_block.key (other than old_block) already exists."""
-        try:
-            index = self._blocks.index(old_block)
-            self.remove(old_block)
-        except ValueError:
-            raise ValueError("Block to replace is not in library.")
-
-        block_after_add = self._add_to_dicts(new_block)
-        self._blocks.insert(index, block_after_add)
-
-        if (
-            new_block is not block_after_add
-            and isinstance(block_after_add, DuplicateBlockKeyBlock)
-            and fail_on_duplicate_key
-        ):
-            # Revert changes to old_block
-            #   Don't fail on duplicate key, as this would lead to an infinite recursion
-            #   (should never happen for a clean library, but could happen if the user
-            #   tampered with the internals of the library).
-            self.replace(block_after_add, old_block, fail_on_duplicate_key=False)
-            raise ValueError("Duplicate key found.")
+        pass
 
     @staticmethod
     def _cast_to_duplicate(
@@ -159,43 +132,39 @@ class Library:
     @property
     def blocks(self) -> List[Block]:
         """All blocks in the library, preserving order of insertion."""
-        return self._blocks
+        pass
 
     @property
     def failed_blocks(self) -> List[ParsingFailedBlock]:
         """All blocks that could not be parsed, preserving order of insertion."""
-        return [b for b in self._blocks if isinstance(b, ParsingFailedBlock)]
+        pass
 
     @property
     def strings(self) -> List[String]:
         """All @string blocks in the library, preserving order of insertion."""
-        return list(self._strings_by_key.values())
+        pass
 
     @property
     def strings_dict(self) -> Dict[str, String]:
         """Dict representation of all @string blocks in the library."""
-        return self._strings_by_key
+        pass
 
     @property
     def entries(self) -> List[Entry]:
         """All entry (@article, ...) blocks in the library, preserving order of insertion."""
-        # Note: Taking this from the entries dict would be faster, but does not preserve order
-        #   e.g. in cases where `replace` has been called.
-        return [b for b in self._blocks if isinstance(b, Entry)]
+        pass
 
     @property
     def entries_dict(self) -> Dict[str, Entry]:
         """Dict representation of all entry blocks in the library."""
-        return self._entries_by_key.copy()
+        pass
 
     @property
     def preambles(self) -> List[Preamble]:
         """All @preamble blocks in the library, preserving order of insertion."""
-        return [block for block in self._blocks if isinstance(block, Preamble)]
+        pass
 
     @property
     def comments(self) -> List[Union[ExplicitComment, ImplicitComment]]:
         """All comment blocks in the library, preserving order of insertion."""
-        return [
-            block for block in self._blocks if isinstance(block, (ExplicitComment, ImplicitComment))
-        ]
+        pass

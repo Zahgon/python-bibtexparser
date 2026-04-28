@@ -28,7 +28,7 @@ class Block(abc.ABC):
     @property
     def start_line(self) -> Optional[int]:
         """The line number of the first line of this block in the parsed string."""
-        return self._start_line_in_file
+        pass
 
     @property
     def raw(self) -> Optional[str]:
@@ -37,7 +37,7 @@ class Block(abc.ABC):
         Note: Middleware does not update this field, hence, after applying middleware
         to a library, this field may be outdated.
         """
-        return self._raw
+        pass
 
     @property
     def parser_metadata(self) -> Dict[str, Any]:
@@ -54,19 +54,19 @@ class Block(abc.ABC):
         python object.
         This allows for example to pass information between different middleware.
         """
-        return self._parser_metadata
+        pass
 
     def get_parser_metadata(self, key: str) -> Optional[Any]:
         """EXPERIMENTAL: get auxiliary information stored in ``parser_metadata``.
 
         See attribute ``parser_metadata`` for more information."""
-        return self._parser_metadata.get(key, None)
+        pass
 
     def set_parser_metadata(self, key: str, value: Any):
         """EXPERIMENTAL: set auxiliary information stored in ``parser_metadata``.
 
         See attribute ``parser_metadata`` for more information."""
-        self._parser_metadata[key] = value
+        pass
 
     def __eq__(self, other: object) -> bool:
         # make sure they have the same type and same content
@@ -94,20 +94,20 @@ class String(Block):
     @property
     def key(self) -> str:
         """The key of the string, e.g. ``me`` in ``@string{me = "My Name"}``."""
-        return self._key
+        pass
 
     @key.setter
     def key(self, value: str):
-        self._key = value
+        pass
 
     @property
     def value(self) -> str:
         """The value of the string, e.g. ``"My Name"`` in ``@string{me = "My Name"}``."""
-        return self._value
+        pass
 
     @value.setter
     def value(self, value: str):
-        self._value = value
+        pass
 
     def __str__(self) -> str:
         return f"String (line: {self.start_line}, key: `{self.key}`): `{self.value}`"
@@ -129,11 +129,11 @@ class Preamble(Block):
     @property
     def value(self) -> str:
         """The value of the preamble, e.g. ``blabla`` in ``@preamble{blabla}``."""
-        return self._value
+        pass
 
     @value.setter
     def value(self, value: str):
-        self._value = value
+        pass
 
     def __str__(self) -> str:
         return f"Preamble (line: {self.start_line}): `{self.value}`"
@@ -152,11 +152,11 @@ class ExplicitComment(Block):
     @property
     def comment(self) -> str:
         """The value of the comment, e.g. ``blabla`` in ``@comment{blabla}``."""
-        return self._comment
+        pass
 
     @comment.setter
     def comment(self, value: str):
-        self._comment = value
+        pass
 
     def __str__(self) -> str:
         return f"ExplicitComment (line: {self.start_line}): `{self.comment}`"
@@ -178,11 +178,11 @@ class ImplicitComment(Block):
     @property
     def comment(self) -> str:
         """The (possibly multi-line) comment."""
-        return self._comment
+        pass
 
     @comment.setter
     def comment(self, value: str):
-        self._comment = value
+        pass
 
     def __str__(self) -> str:
         return f"ImplicitComment (line: {self.start_line}): `{self.comment}`"
@@ -205,25 +205,25 @@ class Field:
     @property
     def key(self) -> str:
         """The key of the field, e.g. ``author`` in ``author = {John Doe}``."""
-        return self._key
+        pass
 
     @key.setter
     def key(self, value: str):
-        self._key = value
+        pass
 
     @property
     def value(self) -> Any:
         """The value of the field, e.g. ``{John Doe}`` in ``author = {John Doe}``."""
-        return self._value
+        pass
 
     @value.setter
     def value(self, value: Any):
-        self._value = value
+        pass
 
     @property
     def start_line(self) -> int:
         """The line number of the first line of this field in the originally parsed string."""
-        return self._start_line
+        pass
 
     def __eq__(self, other: object) -> bool:
         # make sure they have the same type and same content
@@ -259,44 +259,40 @@ class Entry(Block):
     @property
     def entry_type(self) -> str:
         """The type of the entry, e.g. ``article`` in ``@article{Cesar2013, ...}``."""
-        return self._entry_type
+        pass
 
     @entry_type.setter
     def entry_type(self, value: str):
-        self._entry_type = value
+        pass
 
     @property
     def key(self) -> str:
         """The key of the entry, e.g. ``Cesar2013`` in ``@article{Cesar2013, ...}``."""
-        return self._key
+        pass
 
     @key.setter
     def key(self, value: str):
-        self._key = value
+        pass
 
     @property
     def fields(self) -> List[Field]:
         """The key-value attributes of an entry, as ``Field`` instances."""
-        return self._fields
+        pass
 
     @fields.setter
     def fields(self, value: List[Field]):
-        self._fields = value
+        pass
 
     @property
     def fields_dict(self) -> Dict[str, Field]:
         """A dict of fields, with field keys as keys.
 
         Note that with duplicate field keys, the behavior is undefined."""
-        return {field.key: field for field in self._fields}
+        pass
 
     def set_field(self, field: Field):
         """Adds a new field, or replaces existing with same key."""
-        if field.key in self.fields_dict:
-            i = [f.key for f in self._fields].index(field.key)
-            self._fields[i] = field
-        else:
-            self._fields.append(field)
+        pass
 
     def pop(self, key: str, default=None) -> Optional[Field]:
         """Removes and returns the field with the given key.
@@ -357,10 +353,7 @@ class Entry(Block):
 
         For newly written code, it's recommended to use `entry.entry_type`,
         `entry.key` and `entry.fields` instead."""
-        return [
-            ("ENTRYTYPE", self.entry_type),
-            ("ID", self.key),
-        ] + [(f.key, f.value) for f in self.fields]
+        pass
 
     def __str__(self) -> str:
         lines = [f"Entry (line: {self.start_line}, type: `{self.entry_type}`, key: `{self.key}`):"]
@@ -400,7 +393,7 @@ class ParsingFailedBlock(Block):
         This may be None, as it may not always be possible to ignore the error.
         For errors caused by middleware, this is typically the block without
         the middleware applied."""
-        return self._ignore_error_block
+        pass
 
 
 class MiddlewareErrorBlock(ParsingFailedBlock):
@@ -443,16 +436,16 @@ class DuplicateBlockKeyBlock(ParsingFailedBlock):
     @property
     def key(self) -> str:
         """The key of the entry, e.g. ``Cesar2013`` in ``@article{Cesar2013, ...}``."""
-        return self._key
+        pass
 
     @key.setter
     def key(self, value: str):
-        self._key = value
+        pass
 
     @property
     def previous_block(self) -> Block:
         """A reference to a previous block with the same key."""
-        return self._previous_block
+        pass
 
 
 class DuplicateFieldKeyBlock(ParsingFailedBlock):
@@ -474,4 +467,4 @@ class DuplicateFieldKeyBlock(ParsingFailedBlock):
     @property
     def duplicate_keys(self) -> Set[str]:
         """The field-keys that occurred more than once in the entry."""
-        return self._duplicate_keys
+        pass

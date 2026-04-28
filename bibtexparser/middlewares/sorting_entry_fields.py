@@ -60,12 +60,7 @@ class SortFieldsCustomMiddleware(BlockMiddleware):
     # docstr-coverage: inherited
     def transform_entry(self, entry: Entry, library: Library) -> Block:
         def _sort_key(field):
-            try:
-                key = field.key.lower() if not self._case_sensitive else field.key
-                return self._order.index(key)
-            except ValueError:
-                # If the field is not in the order list, put it at the end
-                return len(self._order)
+            pass
 
         entry.fields = sorted(entry.fields, key=_sort_key)
         entry.parser_metadata[self.metadata_key()] = self._order
